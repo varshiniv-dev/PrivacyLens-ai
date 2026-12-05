@@ -1,0 +1,22 @@
+# File: .gitignore
+# Python Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment Variables & Secrets
+.env
+
+# Testing & Cache
+.pytest_cache/
+.coverage
+
+# Built Packages
+*.zip
+PrivacyLens_AI_Hackathon.zip
