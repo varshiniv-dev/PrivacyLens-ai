@@ -1,30 +1,43 @@
 """
 PrivacyLens AI - Configuration & System Constants
-Track 3: AI for Accessibility, Trust and Safety (PS 3.2 - Digital Consent & DPDP Privacy Risk Auditor)
 """
 
 import os
 
 APP_NAME = "PrivacyLens AI"
 APP_TAGLINE = "AI Privacy Auditor, Privacy Copilot & Personal Protection Platform"
-APP_VERSION = "3.5.0"
+APP_VERSION = "3.5.1"
 
-# Gemini API Configuration
 GEMINI_MODEL = "gemini-2.5-flash"
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
-# Risk Threshold Definitions (Configurable Internal Indicative Ratings)
+
+def _load_gemini_api_key() -> str:
+    """Read the key from Streamlit Cloud Secrets first, then environment variables."""
+    key = ""
+    try:
+        import streamlit as st
+        key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        # st.secrets raises when running locally without a secrets.toml file.
+        key = ""
+
+    if not key:
+        key = os.getenv("GEMINI_API_KEY", "")
+
+    return str(key).strip()
+
+
+GEMINI_API_KEY = _load_gemini_api_key()
+
 RISK_THRESHOLDS = {
     "LOW": {"min": 0, "max": 24, "label": "Low Risk", "color": "#059669", "bg": "#D1FAE5"},
     "MODERATE": {"min": 25, "max": 59, "label": "Moderate Risk", "color": "#D97706", "bg": "#FEF3C7"},
     "HIGH": {"min": 60, "max": 100, "label": "High Risk", "color": "#DC2626", "bg": "#FEE2E2"}
 }
 
-# File Upload Constraints
 MAX_FILE_SIZE_MB = 10
 ALLOWED_EXTENSIONS = ["pdf", "docx", "txt", "json"]
 
-# Executive Light Theme Tokens
 THEME_TOKENS = {
     "bg_main": "#F8FAFC",
     "card_bg": "#FFFFFF",
