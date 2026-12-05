@@ -3,6 +3,7 @@ PrivacyLens AI - Production Masterpiece Streamlit Application
 Track 3: AI for Accessibility, Trust and Safety (PS 3.2 - Digital Consent & DPDP Privacy Risk Auditor)
 """
 
+import os
 import urllib.parse
 import streamlit as st
 import plotly.graph_objects as go
@@ -166,29 +167,32 @@ def show_risk_decision():
     tier = score.get("risk_category", "MODERATE")
     number = score.get("overall_score", 0)
     color = score.get("color", "#D97706")
-    st.markdown(f"<div style='padding:16px;border:1px solid #E2E8F0;border-radius:14px;background:#FFF7ED'><h2 style='color:{color};margin:0'>⚠️ {tier} PRIVACY RISK</h2><h1 style='color:{color};margin:4px 0'>{number}/100</h1><b>{app_name}</b><p>PrivacyLens found risk indicators in the information you supplied. This is an indicative assessment, not proof of malicious behaviour or a legal determination.</p></div>", unsafe_allow_html=True)
+    st.markdown(
+        f"<div style='padding:16px;border:1px solid #E2E8F0;border-radius:14px;background:#FFF7ED'><h2 style='color:{color};margin:0'>⚠️ {tier} PRIVACY RISK</h2><h1 style='color:{color};margin:4px 0'>{number}/100</h1><b>{app_name}</b><p>PrivacyLens found risk indicators in the information you supplied. This is an indicative assessment, not proof of malicious behaviour or a legal determination.</p></div>", unsafe_allow_html=True)
     st.markdown("### Why are you seeing this?")
     for reason in score.get("key_reasons", []):
         st.write("• " + str(reason))
     st.markdown("### What would you like to do?")
     st.warning("PrivacyLens cannot technically disable or uninstall another app from this Streamlit website. You can choose a recommendation below; use your phone's Settings to revoke permissions or uninstall.")
-    c1,c2=st.columns(2)
+    c1, c2 = st.columns(2)
     with c1:
         if st.button("🛑 Block / Don't use this app", type="primary", use_container_width=True):
-            st.session_state["risk_user_decision"]="avoid"
-            st.session_state["risk_decision_pending"]=False
-            st.session_state["risk_decision_notice"]="You chose not to use this app. To remove it, uninstall it from your device Settings."
+            st.session_state["risk_user_decision"] = "avoid"
+            st.session_state["risk_decision_pending"] = False
+            st.session_state["risk_decision_notice"] = "You chose not to use this app. To remove it, uninstall it from your device Settings."
             st.rerun()
     with c2:
         if st.button("✓ Keep using the app", use_container_width=True):
-            st.session_state["risk_user_decision"]="keep"
-            st.session_state["risk_decision_pending"]=False
-            st.session_state["risk_decision_notice"]="You chose to continue. Review and deny unnecessary permissions in your device Settings."
+            st.session_state["risk_user_decision"] = "keep"
+            st.session_state["risk_decision_pending"] = False
+            st.session_state["risk_decision_notice"] = "You chose to continue. Review and deny unnecessary permissions in your device Settings."
             st.rerun()
     if tier == "HIGH":
         st.error("Recommended: do not grant optional permissions. Consider uninstalling unless you can verify the app's need for them.")
     elif tier == "MODERATE":
-        st.info("Recommended: continue only after reviewing the flagged permissions and privacy disclosures.")
+        st.info(
+            "Recommended: continue only after reviewing the flagged permissions and privacy disclosures.")
+
 
 def main():
     # Sidebar Setup
@@ -344,7 +348,8 @@ def main():
                         policy_text)
 
                     if not api_connected:
-                        st.error("Gemini is not connected. Add GEMINI_API_KEY in Streamlit Secrets or environment variables. No sample results will be shown as a live audit.")
+                        st.error(
+                            "Gemini is not connected. Add GEMINI_API_KEY in Streamlit Secrets or environment variables. No sample results will be shown as a live audit.")
                         st.stop()
                     analysis_obj, err = analyzer.analyze_privacy_policy(
                         app_name, stated_purpose, parsed_permissions, policy_text)
@@ -808,3 +813,15 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents="Hello! Introduce yourself."
+)
+
+st.write(response.text)
