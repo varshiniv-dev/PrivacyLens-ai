@@ -1,0 +1,12 @@
+PrivacyLens AI rebuild notes
+- Reworked deterministic risk engine across six dimensions, including security safeguards.
+- Adjusted indicative risk bands to LOW 0-24, MODERATE 25-59, HIGH 60-100.
+- Added coverage checks for each submitted permission in Gemini response.
+- Removed fabricated fallback results from live audits; Gemini failures now stop the audit.
+- Improved permission extraction and clarified that extracted contact details are not independently verified.
+- Corrected DPDP erasure reference to Section 12.
+- Added post-audit risk decision dialog for Moderate/High results: Block/Don't use or Keep using.
+- The web app cannot actually disable/uninstall another app; the dialog records the user's choice and gives device-settings guidance.
+- Excluded .git, virtual environments, .env, and caches from this deployment ZIP.
+Checks: Python source compilation passed; existing unittest suite: 5/5 passed; embedded risk engine scenarios: 4/4 passed.
+Not verified: live Gemini API/network, browser rendering, or Streamlit Cloud deployment. Configure GEMINI_API_KEY in Streamlit Secrets.
