@@ -7,6 +7,7 @@ import os
 import urllib.parse
 import streamlit as st
 import plotly.graph_objects as go
+from google import genai
 
 from config import APP_NAME, APP_TAGLINE, APP_VERSION
 from sevices.document_parser import DocumentParser
@@ -393,7 +394,7 @@ def main():
             <div class="banner-high-risk">
                 <h2 style="color:#991B1B; margin:0;">🛑 HIGH PRIVACY RISK INDICATORS DETECTED</h2>
                 <p style="color:#7F1D1D; font-weight:700; font-size:1.2rem; margin-top:8px;">
-                    <b>Action Required:</b> This app requests sensitive permissions completely unrelated to its core purpose. 
+                    <b>Action Required:</b> This app requests sensitive permissions completely unrelated to its core purpose.
                     <b>Do NOT grant optional permissions</b> or consider uninstalling the application immediately.
                 </p>
             </div>
@@ -573,7 +574,7 @@ def main():
         <div class="exec-card-hero">
             <h3 style="margin:0; color:#3730A3;">Official Privacy Contact Discovery</h3>
             <p style="margin-top:8px;">
-                <b>Verified Email:</b> <code>{contact_info.get('privacy_email', 'None Found')}</code> | 
+                <b>Verified Email:</b> <code>{contact_info.get('privacy_email', 'None Found')}</code> |
                 <b>Status:</b> <span class="risk-badge-pill" style="background:#D1FAE5; color:#065F46;">{contact_info.get('verification_status')}</span>
             </p>
         </div>
@@ -815,12 +816,11 @@ if __name__ == "__main__":
     main()
 
 GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
-GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents="Hello! Introduce yourself."
 )
 
