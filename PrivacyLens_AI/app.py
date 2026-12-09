@@ -7,7 +7,6 @@ import os
 import urllib.parse
 import streamlit as st
 import plotly.graph_objects as go
-from google import genai
 
 from config import APP_NAME, APP_TAGLINE, APP_VERSION
 from sevices.document_parser import DocumentParser
@@ -213,10 +212,12 @@ def main():
 
     if api_connected:
         st.sidebar.markdown(
-            "<span style='color:#059669; font-weight:800; font-size:1.1rem;'>🟢 Gemini API Connected</span>", unsafe_allow_html=True)
+            "<span style='color:#059669; font-weight:800; font-size:1.1rem;'>🟢 Gemini API Configured</span>", unsafe_allow_html=True)
+        st.sidebar.caption("The key/client is configured. A live API request is tested when you run an audit.")
     else:
         st.sidebar.markdown(
-            "<span style='color:#D97706; font-weight:800; font-size:1.1rem;'>🟡 DEMO ENGINE Active</span>", unsafe_allow_html=True)
+            "<span style='color:#D97706; font-weight:800; font-size:1.1rem;'>🟡 Gemini Not Configured</span>", unsafe_allow_html=True)
+        st.sidebar.caption("Add GEMINI_API_KEY in .streamlit/secrets.toml or your environment.")
 
     if is_kannada:
         nav_options = [
@@ -371,6 +372,10 @@ def main():
                     st.session_state["selected_os"] = device_os
                     st.session_state["audit_app_name"] = app_name or "Target App"
                     st.session_state["official_contact"] = official_contact
+                    st.session_state["risk_decision_pending"] = (
+                        score_res.get("risk_category") in ("HIGH", "MODERATE")
+                    )
+                    st.session_state["risk_decision_app"] = app_name or "Target App"
 
                     st.success(
                         "Audit complete! Open the 'Audit Results' tab to view.")
@@ -811,17 +816,10 @@ def main():
         </div>
         """, unsafe_allow_html=True)
 
+    # Show the post-audit decision dialog only when a Moderate/High result is pending.
+    if st.session_state.get("risk_decision_pending", False):
+        show_risk_decision()
+
 
 if __name__ == "__main__":
     main()
-
-GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-
-response = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-    contents="Hello! Introduce yourself."
-)
-
-st.write(response.text)

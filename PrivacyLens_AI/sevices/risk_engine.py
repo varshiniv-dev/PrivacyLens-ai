@@ -104,7 +104,7 @@ class RiskEngine:
         dims["security_safeguards"]["score"] = min(15,sec_pts)
 
         total=max(0,min(100,int(sum(x["score"] for x in dims.values()))))
-        tier="HIGH" if total>=60 else "MODERATE" if total>=30 else "LOW"
+        tier="HIGH" if total>=60 else "MODERATE" if total>=25 else "LOW"
         meta=RISK_THRESHOLDS.get(tier,RISK_THRESHOLDS["LOW"])
         labels={"LOW":"ಕಡಿಮೆ ಅಪಾಯ (Low Risk)","MODERATE":"ಮಧ್ಯಮ ಅಪಾಯ (Moderate Risk)","HIGH":"ಹೆಚ್ಚಿನ ಅಪಾಯ (High Risk)"}
         if not reasons: reasons.append("No major risk indicators were identified in the supplied information; this is not proof that the app is safe.")

@@ -1,4 +1,1 @@
-# File: services/__init__.py
-"""
-PrivacyLens AI Services Package
-"""
+"""PrivacyLens AI services package."""

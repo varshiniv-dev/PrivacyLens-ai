@@ -58,7 +58,7 @@ class ActionGenerator:
 
         elif "delete" in q or "erasure" in q or "remove" in q:
             return (
-                f"**Data Erasure under DPDP Section 13:**\n"
+                f"**Data Erasure under DPDP Section 12:**\n"
                 f"You have the statutory right to request the complete purge of your data from {app}'s production servers.\n"
                 f"Use our **Privacy Communication Centre** tab to auto-generate a Section 12 correction and erasure request email to their DPO."
             )
@@ -128,10 +128,10 @@ Sincerely,
 Contact: {user_contact}"""
 
         elif purpose_type == "Request access to personal data":
-            subject = f"Section 12 DPDP Request: Access to Personal Data Summary ({app_name})"
+            subject = f"Section 11 DPDP Request: Access to Personal Data Summary ({app_name})"
             body = f"""Dear Privacy Team at {company},
 
-Pursuant to Section 12 of the Digital Personal Data Protection (DPDP) Act 2023, I hereby request a comprehensive summary of all personal data currently processed by {company} associated with my account on {app_name}.
+Pursuant to Section 11 of the Digital Personal Data Protection (DPDP) Act 2023, I hereby request a comprehensive summary of all personal data currently processed by {company} associated with my account on {app_name}.
 
 Please provide:
 1. A summary of personal data categories being processed.
@@ -154,7 +154,7 @@ Sincerely,
 Contact: {user_contact}"""
 
         elif purpose_type == "Request erasure of personal data":
-            subject = f"Section 13 DPDP Notice: Demand for Personal Data Erasure ({app_name})"
+            subject = f"Section 12 DPDP Request: Demand for Personal Data Erasure ({app_name})"
             body = f"""FORMAL DATA ERASURE REQUEST
 Under Section 13 of the Digital Personal Data Protection (DPDP) Act, 2023
 
@@ -190,9 +190,9 @@ Sincerely,
 Contact: {user_contact}"""
 
         else:
-            subject = f"Section 14 DPDP Formal Grievance: Privacy Concerns regarding {app_name}"
+            subject = f"Section 13 DPDP Formal Grievance: Privacy Concerns regarding {app_name}"
             body = f"""FORMAL PRIVACY GRIEVANCE
-Under Section 14 of the Digital Personal Data Protection Act, 2023
+Under Section 13 of the Digital Personal Data Protection Act, 2023
 
 To: Data Protection Officer
 Company: {company}

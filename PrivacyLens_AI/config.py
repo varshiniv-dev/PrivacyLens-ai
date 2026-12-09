@@ -8,7 +8,7 @@ APP_NAME = "PrivacyLens AI"
 APP_TAGLINE = "AI Privacy Auditor, Privacy Copilot & Personal Protection Platform"
 APP_VERSION = "3.5.1"
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 
 def _load_gemini_api_key() -> str:
@@ -18,7 +18,8 @@ def _load_gemini_api_key() -> str:
         import streamlit as st
         key = st.secrets.get("GEMINI_API_KEY", "")
     except Exception:
-        # st.secrets raises when running locally without a secrets.toml file.
+        # Streamlit secrets may be unavailable when running outside Streamlit
+        # or when the local secrets.toml file has not been created.
         key = ""
 
     if not key:
